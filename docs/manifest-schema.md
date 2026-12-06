@@ -69,7 +69,7 @@ touching every module that consumes it — the installer/wiring layer resolves
    runtime.
 4. Add the stack to the catalog table in the root [`README.md`](../README.md).
 
-See [`ellmos-ai/agent-ops-stack`](https://github.com/ellmos-ai/agent-ops-stack) for a
+See [`open201miles/agent-ops-stack`](https://github.com/open201miles/agent-ops-stack) for a
 worked example (`agent-ops.manifest.json` + a small installer that reads it).
 
 ## Third-party modules

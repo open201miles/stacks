@@ -6,11 +6,11 @@ Last checked: 2026-07-29
 
 ## Canonical Links
 
-- Repository: https://github.com/ellmos-ai/stacks
+- Repository: https://github.com/open201miles/stacks
 - Ecosystem: https://github.com/ellmos-ai
-- Manifest schema reference: https://github.com/ellmos-ai/stacks/blob/main/docs/manifest-schema.md
-- Worked example (agent-ops-stack): https://github.com/ellmos-ai/agent-ops-stack
-- Original all-in-one stack: https://github.com/ellmos-ai/ellmos-stack
+- Manifest schema reference: https://github.com/open201miles/stacks/blob/main/docs/manifest-schema.md
+- Worked example (agent-ops-stack): https://github.com/open201miles/agent-ops-stack
+- Original all-in-one stack: https://github.com/open201miles/201miles-stack
 
 ## Summary
 
@@ -26,10 +26,10 @@ Active stacks:
 
 - ellmos-stack — self-hosted AI research and knowledge automation
   (Ollama + n8n + Rinnsal + KnowledgeDigest + research pipeline).
-  https://github.com/ellmos-ai/ellmos-stack
+  https://github.com/open201miles/201miles-stack
 - agent-ops-stack — manifest-based Git fetch blueprint for local CLI-agent tools.
   Its installer clones listed modules and reports declared wiring labels; follow each
-  module's setup instructions. https://github.com/ellmos-ai/agent-ops-stack
+  module's setup instructions. https://github.com/open201miles/agent-ops-stack
 
 Planned, no repository yet: ellmos-research-stack (academic research and literature),
 ellmos-dev-stack (software development and DevOps), ellmos-media-stack (content
@@ -56,7 +56,7 @@ source code — it contains no application code itself.
 
 ## Disambiguation
 
-`ellmos-ai/stacks` is unrelated to the Stacks Bitcoin blockchain and cloud "stack"
+`open201miles/stacks` is unrelated to the Stacks Bitcoin blockchain and cloud "stack"
 products (AWS CloudFormation stacks, Terraform stacks, full-stack web frameworks). It
 is also not a hosted LLM platform. It is a documentation/catalog repository specific
 to the `ellmos-ai` GitHub organization's own composition convention; use the linked

@@ -9,7 +9,7 @@
 **🇩🇪 [Deutsche Version](README_de.md)**
 
 > [!NOTE]
-> `ellmos-ai/stacks` serves as the central schema specification and catalog index for all manifest-driven AI agent stacks within the [ellmos-ai](https://github.com/ellmos-ai) ecosystem. For machine-readable context, see [`llms.txt`](llms.txt) or [`docs/manifest-schema.md`](docs/manifest-schema.md).
+> `open201miles/stacks` serves as the central schema specification and catalog index for all manifest-driven AI agent stacks within the [ellmos-ai](https://github.com/ellmos-ai) ecosystem. For machine-readable context, see [`llms.txt`](llms.txt) or [`docs/manifest-schema.md`](docs/manifest-schema.md).
 
 The catalog and composition-principle overview for every **stack** in the
 [ellmos-ai](https://github.com/ellmos-ai) ecosystem.
@@ -28,17 +28,17 @@ on its own domain instead of re-explaining the composition principle.
 
 ## Search and disambiguation
 
-Use **`ellmos-ai/stacks`** or **ellmos-ai stack catalog** when looking for this
+Use **`open201miles/stacks`** or **ellmos-ai stack catalog** when looking for this
 repository. It is an ecosystem catalog and manifest-schema reference for AI-agent
 stacks; it is not the Stacks Bitcoin blockchain, a generic cloud or web-development
 stack, or a hosted LLM platform. The catalog's actionable entry points are the stack
-repositories it links, especially [`ellmos-ai/agent-ops-stack`](https://github.com/ellmos-ai/agent-ops-stack).
+repositories it links, especially [`open201miles/agent-ops-stack`](https://github.com/open201miles/agent-ops-stack).
 
 ## Architecture & Ecosystem Composition
 
 ```mermaid
 graph TD
-    Catalog["ellmos-ai/stacks (Catalog & Schema)"] --> ManifestSpec["Manifest Schema (ellmos-stack-manifest-v1)"]
+    Catalog["open201miles/stacks (Catalog & Schema)"] --> ManifestSpec["Manifest Schema (ellmos-stack-manifest-v1)"]
     Catalog --> Stack1["ellmos-stack (Research & Knowledge Automation)"]
     Catalog --> Stack2["agent-ops-stack (manifest-based Git fetch blueprint)"]
     
@@ -53,21 +53,21 @@ graph TD
 | A list of every stack and what it's for | [Catalog](#catalog) below |
 | To understand what a "stack" is and why manifests, not code copies | [What is a stack](#what-is-a-stack) below |
 | The shared manifest field reference | [`docs/manifest-schema.md`](docs/manifest-schema.md) |
-| A worked example of a manifest + installer | [`ellmos-ai/agent-ops-stack`](https://github.com/ellmos-ai/agent-ops-stack) |
+| A worked example of a manifest + installer | [`open201miles/agent-ops-stack`](https://github.com/open201miles/agent-ops-stack) |
 
 ## Catalog
 
 | Stack | Focus | Status | Repository |
 |-------|-------|--------|-------------|
-| **ellmos-stack** | Self-hosted AI research & knowledge automation (Ollama + n8n + Rinnsal + KnowledgeDigest + research pipeline) | Active | [ellmos-ai/ellmos-stack](https://github.com/ellmos-ai/ellmos-stack) |
-| **agent-ops-stack** | Manifest-based Git fetch blueprint for local CLI-agent tools; installer clones listed modules and reports declared wiring labels; setup follows each module's instructions | Active | [ellmos-ai/agent-ops-stack](https://github.com/ellmos-ai/agent-ops-stack) |
+| **ellmos-stack** | Self-hosted AI research & knowledge automation (Ollama + n8n + Rinnsal + KnowledgeDigest + research pipeline) | Active | [open201miles/201miles-stack](https://github.com/open201miles/201miles-stack) |
+| **agent-ops-stack** | Manifest-based Git fetch blueprint for local CLI-agent tools; installer clones listed modules and reports declared wiring labels; setup follows each module's instructions | Active | [open201miles/agent-ops-stack](https://github.com/open201miles/agent-ops-stack) |
 | ellmos-research-stack | Academic research & literature: PubMed/arXiv pipelines, bibliography tools, citation networks | Planned | — |
 | ellmos-dev-stack | Software development & DevOps: code analysis, CI/CD integration, repo monitoring | Planned | — |
 | ellmos-media-stack | Content creation & media: transcription, summarization, media processing pipelines | Planned | — |
 
 The `ellmos-stack` row and the planned research/dev/media specializations originate
 from the **Stack Family** table in
-[ellmos-ai/ellmos-stack](https://github.com/ellmos-ai/ellmos-stack#stack-family); this
+[open201miles/201miles-stack](https://github.com/open201miles/201miles-stack#stack-family); this
 catalog is the intended long-term single source for that family. `agent-ops-stack` is a
 second, independent family with its own manifest, separate from the original `ellmos-stack` family table.
 
