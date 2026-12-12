@@ -6,7 +6,7 @@ executable application code, no credentials, and performs no network calls itsel
 ## Scope
 
 Security issues in the modules referenced by a stack's manifest (e.g.
-`ellmos-ai/ellmos-stack`, `ellmos-ai/agent-ops-stack`) should be reported to those
+`open201miles/201miles-stack`, `open201miles/agent-ops-stack`) should be reported to those
 repositories directly, not here.
 
 ## Reporting a Vulnerability
