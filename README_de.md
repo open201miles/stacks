@@ -1,21 +1,22 @@
-<img src="assets/stacks-umbrella-banner.png" alt="ellmos-ai stacks" width="100%">
+<img src="assets/stacks-umbrella-banner.png" alt="open201miles stacks" width="100%">
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Ecosystem: ellmos-ai](https://img.shields.io/badge/Ecosystem-ellmos--ai-purple.svg)](https://github.com/ellmos-ai)
+[![Ecosystem: open201miles](https://img.shields.io/badge/Ecosystem-open201miles-purple.svg)](https://github.com/open201miles)
+[![Produkt: mile201](https://img.shields.io/badge/Product-mile201-blueviolet.svg)](https://open201miles.github.io)
 [![llms.txt](https://img.shields.io/badge/llms.txt-verified-green.svg)](llms.txt)
 
-# ellmos-ai stacks
+# open201miles stacks
 
 **🇬🇧 [English version](README.md)**
 
 > [!NOTE]
-> `open201miles/stacks` dient als zentrale Schema-Spezifikation und Katalog-Index für alle manifest-getriebenen KI-Agenten-Stacks im [ellmos-ai](https://github.com/ellmos-ai)-Ökosystem. Für maschinenlesbaren Kontext siehe [`llms.txt`](llms.txt) oder [`docs/manifest-schema.md`](docs/manifest-schema.md).
+> `open201miles/stacks` dient als zentrale Schema-Spezifikation und Katalog-Index für alle manifest-getriebenen KI-Agenten-Stacks im [open201miles](https://github.com/open201miles)-Ökosystem (**mile201**). Für maschinenlesbaren Kontext siehe [`llms.txt`](llms.txt) oder [`docs/manifest-schema.md`](docs/manifest-schema.md).
 
 Der Katalog und das Kompositionsprinzip für jeden **Stack** im
-[ellmos-ai](https://github.com/ellmos-ai)-Ökosystem.
+[open201miles](https://github.com/open201miles)-Ökosystem.
 
 > [!TIP]
-> **⚡ Im Browser ausprobieren:** Der [Stack-Composer](https://ellmos-ai.github.io/stack-composer.html) stellt aus öffentlichen Modulen einen Stack zusammen — mit Live-Regelprüfung und `stack.v2.json`-Export; der [Modul-Schaltplan](https://ellmos-ai.github.io) zeigt, was all diese Module tun.
+> **⚡ Im Browser ausprobieren:** Der [Stack-Composer](https://open201miles.github.io/stack-composer.html) stellt aus öffentlichen Modulen einen Stack zusammen — mit Live-Regelprüfung und `stack.v2.json`-Export; der [Modul-Schaltplan](https://open201miles.github.io) zeigt, was all diese Module tun.
 
 Maschinenlesbarer Kontext für LLMs und agentische Coding-Tools: [`llms.txt`](llms.txt).
 
@@ -29,7 +30,7 @@ Kompositionsprinzip jedes Mal neu zu erklären.
 
 ## Suche und Abgrenzung
 
-Für dieses Repository sind **`open201miles/stacks`** oder **ellmos-ai Stack-Katalog**
+Für dieses Repository sind **`open201miles/stacks`** oder **open201miles / mile201 Stack-Katalog**
 die passenden Suchbegriffe. Es ist ein Ökosystem-Katalog und eine Manifest-Schema-
 Referenz für KI-Agenten-Stacks – nicht die Stacks-Bitcoin-Blockchain, kein generischer
 Cloud- oder Webentwicklungs-Stack und keine gehostete LLM-Plattform. Die praktischen
@@ -41,9 +42,9 @@ Einstiegspunkte liegen in den verlinkten Stack-Repositories, insbesondere in
 ```mermaid
 graph TD
     Catalog["open201miles/stacks (Katalog & Schema)"] --> ManifestSpec["Manifest-Schema (ellmos-stack-manifest-v1)"]
-    Catalog --> Stack1["ellmos-stack (Forschung & Wissensautomatisierung)"]
+    Catalog --> Stack1["201miles-stack (Forschung & Wissensautomatisierung)"]
     Catalog --> Stack2["agent-ops-stack (manifestbasierte Git-Fetch-Vorlage)"]
-    
+
     Stack1 --> M1["Ollama / Rinnsal / KnowledgeDigest / n8n"]
     Stack2 --> M2["Im Manifest gelistete Module"]
 ```
@@ -61,22 +62,22 @@ graph TD
 
 | Stack | Fokus | Status | Repository |
 |-------|-------|--------|-------------|
-| **ellmos-stack** | Selbst-gehostete KI-Forschungs- und Wissensautomatisierung (Ollama + n8n + Rinnsal + KnowledgeDigest + Research-Pipeline) | Aktiv | [open201miles/201miles-stack](https://github.com/open201miles/201miles-stack) |
+| **201miles-stack** | Selbst-gehostete KI-Forschungs- und Wissensautomatisierung (Ollama + n8n + Rinnsal + KnowledgeDigest + Research-Pipeline) | Aktiv | [open201miles/201miles-stack](https://github.com/open201miles/201miles-stack) |
 | **agent-ops-stack** | Manifestbasierte Git-Fetch-Vorlage für lokale CLI-Agentenwerkzeuge; Installer klont aufgeführte Module und meldet deklarierte Verdrahtungslabels; die Einrichtung folgt den Anleitungen der jeweiligen Module | Aktiv | [open201miles/agent-ops-stack](https://github.com/open201miles/agent-ops-stack) |
-| ellmos-research-stack | Akademische Forschung & Literatur: PubMed/arXiv-Pipelines, Bibliografie-Werkzeuge, Zitationsnetzwerke | Geplant | — |
-| ellmos-dev-stack | Softwareentwicklung & DevOps: Code-Analyse, CI/CD-Integration, Repo-Monitoring | Geplant | — |
-| ellmos-media-stack | Content-Erstellung & Medien: Transkription, Zusammenfassung, Medien-Pipelines | Geplant | — |
+| research-stack | Akademische Forschung & Literatur: PubMed/arXiv-Pipelines, Bibliografie-Werkzeuge, Zitationsnetzwerke | Geplant | — |
+| dev-stack | Softwareentwicklung & DevOps: Code-Analyse, CI/CD-Integration, Repo-Monitoring | Geplant | — |
+| media-stack | Content-Erstellung & Medien: Transkription, Zusammenfassung, Medien-Pipelines | Geplant | — |
 
-Die `ellmos-stack`-Zeile und die geplanten Research-/Dev-/Media-Spezialisierungen
+Die `201miles-stack`-Zeile (vormals `ellmos-stack`) und die geplanten Research-/Dev-/Media-Spezialisierungen
 stammen aus der **Stack-Family**-Tabelle in
 [open201miles/201miles-stack](https://github.com/open201miles/201miles-stack#stack-family); dieser
 Katalog soll langfristig die eine zentrale Quelle für diese Familie werden.
 `agent-ops-stack` ist eine zweite, unabhängige Familie mit eigenem Manifest, getrennt von
-der ursprünglichen Familientabelle von `ellmos-stack`.
+der ursprünglichen Familientabelle von `201miles-stack`.
 
 ## Was ist ein Stack
 
-Die Leitidee, entlehnt vom `ellmos-sovereign`-Kompositionsprinzip: **Die Installation
+Die Leitidee der **mile201**-Kompositionsarchitektur (`open201miles`): **Die Installation
 IST der Bauplan.** Statt Prosa-Dokumentation zu schreiben, die beschreibt, wie
 Komponenten verdrahtet sein *sollten*, und zu hoffen, dass die echte Installation dazu
 passt, liefert ein Stack eine Manifest-Datei, die ein Installer liest und direkt
@@ -86,8 +87,8 @@ Konkret wird von einem Stack-Repository erwartet:
 
 1. **Ein Manifest** (JSON), das jedes komponierte Modul als Referenz auf ein echtes,
    eigenständig publizierbares Repository auflistet — nie eine einkopierte Codebasis.
-   Siehe [`docs/manifest-schema.md`](docs/manifest-schema.md) für das genaue Schema
-   (`ellmos-stack-manifest-v1`), das alle Stacks in diesem Katalog teilen.
+   Siehe [`docs/manifest-schema.md`](docs/manifest-schema.md) für das genaue v1-Schema-Tag
+   (`ellmos-stack-manifest-v1`, aus Kompatibilitätsgründen beibehalten), das alle Stacks in diesem Katalog teilen.
 2. **Ein schlanker Installer**, der das Manifest liest und die aufgeführten Module
    klont/verdrahtet — keine stack-spezifische Logik über „Manifest lesen, danach
    handeln" hinaus.
@@ -100,10 +101,10 @@ kopierten Quellcodes.
 
 ## Einen neuen Stack in diesen Katalog aufnehmen
 
-1. Das eigene Stack-Repository unter `ellmos-ai` mit einem Manifest nach
+1. Das eigene Stack-Repository unter `open201miles` mit einem Manifest nach
    `ellmos-stack-manifest-v1` publizieren (siehe [`docs/manifest-schema.md`](docs/manifest-schema.md)).
 2. Eine Zeile im [Katalog](#katalog) oben ergänzen.
-3. Falls das [ellmos-ai `.github`](https://github.com/ellmos-ai/.github)-Organisationsprofil
+3. Falls das [open201miles `.github`](https://github.com/open201miles/.github)-Organisationsprofil
    Stacks auflistet, den neuen Stack dort ebenfalls verlinken.
 
 ## Lizenz

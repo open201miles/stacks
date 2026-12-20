@@ -1,44 +1,46 @@
-# ellmos-ai stacks
+# open201miles stacks
 
 > Machine-readable project context for LLMs, crawlers, and agentic coding tools.
 
-Last checked: 2026-07-29
+Last checked: 2026-12-20
 
 ## Canonical Links
 
 - Repository: https://github.com/open201miles/stacks
-- Ecosystem: https://github.com/ellmos-ai
+- Ecosystem: https://github.com/open201miles
+- Interactive stack composer: https://open201miles.github.io/stack-composer.html
+- Module circuit map: https://open201miles.github.io
 - Manifest schema reference: https://github.com/open201miles/stacks/blob/main/docs/manifest-schema.md
 - Worked example (agent-ops-stack): https://github.com/open201miles/agent-ops-stack
-- Original all-in-one stack: https://github.com/open201miles/201miles-stack
+- Research & knowledge stack (201miles-stack): https://github.com/open201miles/201miles-stack
 
 ## Summary
 
-`stacks` is the catalog and composition-principle overview for the ellmos-ai "stack"
-family. A stack is a self-contained repository composing existing, independently
-publishable modules via one manifest file (`ellmos-stack-manifest-v1`) plus a thin
-installer — no vendored code copies. This repository does not run anything itself; it
-documents the shared manifest schema and indexes every known stack.
+`stacks` is the catalog and composition-principle overview for the open201miles (**mile201**)
+"stack" family. A stack is a self-contained repository composing existing, independently
+publishable modules via one manifest file (`ellmos-stack-manifest-v1`, v1 schema tag retained
+for backward compatibility) plus a thin installer — no vendored code copies. This repository
+does not run anything itself; it documents the shared manifest schema and indexes every known stack.
 
 ## Catalog
 
 Active stacks:
 
-- ellmos-stack — self-hosted AI research and knowledge automation
+- 201miles-stack (formerly ellmos-stack) — self-hosted AI research and knowledge automation
   (Ollama + n8n + Rinnsal + KnowledgeDigest + research pipeline).
   https://github.com/open201miles/201miles-stack
 - agent-ops-stack — manifest-based Git fetch blueprint for local CLI-agent tools.
   Its installer clones listed modules and reports declared wiring labels; follow each
   module's setup instructions. https://github.com/open201miles/agent-ops-stack
 
-Planned, no repository yet: ellmos-research-stack (academic research and literature),
-ellmos-dev-stack (software development and DevOps), ellmos-media-stack (content
-creation and media). The catalog table in README.md is authoritative for this list.
+Planned, no repository yet: research-stack (academic research and literature),
+dev-stack (software development and DevOps), media-stack (content creation and media).
+The catalog table in README.md is authoritative for this list.
 
 ## Audience and Positioning
 
-Use this repository to find which ellmos-ai stack fits a given need, to understand the
-manifest-driven composition principle ("the installation is the blueprint"), or as a
+Use this repository to find which open201miles / mile201 stack fits a given need, to understand
+the manifest-driven composition principle ("the installation is the blueprint"), or as a
 schema reference when building a new stack.
 
 Do not describe it as a runnable service, a deployment target, or a monorepo of stack
@@ -46,9 +48,9 @@ source code — it contains no application code itself.
 
 ## Search Phrases
 
-- ellmos-ai stack catalog
-- ellmos-ai stacks
-- ellmos stack family overview
+- open201miles stack catalog
+- open201miles stacks
+- mile201 stack family overview
 - manifest-driven module composition
 - installation is the blueprint
 - ellmos-stack-manifest-v1 schema
@@ -59,7 +61,7 @@ source code — it contains no application code itself.
 `open201miles/stacks` is unrelated to the Stacks Bitcoin blockchain and cloud "stack"
 products (AWS CloudFormation stacks, Terraform stacks, full-stack web frameworks). It
 is also not a hosted LLM platform. It is a documentation/catalog repository specific
-to the `ellmos-ai` GitHub organization's own composition convention; use the linked
+to the `open201miles` GitHub organization's composition convention; use the linked
 stack repositories when an installable composition is needed.
 
 ## Primary Interfaces
