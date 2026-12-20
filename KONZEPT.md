@@ -1,4 +1,4 @@
-# KONZEPT — Fremdmodule im ellmos-Baukasten
+# KONZEPT — Fremdmodule im open201miles-Baukasten (mile201)
 
 **Stand:** 2026-08-15  
 **Status:** Governance beschlossen; Schema- und Installer-Unterstützung offen.
@@ -73,7 +73,7 @@ Entfernungsgrund und gegebenenfalls ein exportierter Daten-/Rollbackbeleg.
 | Form | Wann verwenden |
 |---|---|
 | Gepinnter Clone | Standard, wenn Upstream unverändert nutzbar ist. Der Manifest-Lock zeigt auf einen Commit-SHA. |
-| Fork | Nur bei dauerhaftem ellmos-spezifischem Delta, notwendigem Security-Fix ohne rechtzeitige Upstream-Lösung oder verwaistem Upstream. Upstream, Fork-Grund, Sync-Takt und Divergenz müssen dokumentiert sein. |
+| Fork | Nur bei dauerhaftem open201miles-/mile201-spezifischem Delta, notwendigem Security-Fix ohne rechtzeitige Upstream-Lösung oder verwaistem Upstream. Upstream, Fork-Grund, Sync-Takt und Divergenz müssen dokumentiert sein. |
 | Vendoring | Ausnahme für kleine, auditierte und stabile Bestandteile; Lizenz und `NOTICE` werden mitgeführt, Updates bleiben nachweisbar. |
 | Eigenbau | Wenn Lizenz/Sicherheitsmodell unvereinbar ist, der Fremdmodul-Scope zu breit ist oder ein kleines internes Modul die benötigte Capability deutlich sauberer kapselt. |
 | Link/API | Wenn nur ein externer Dienst genutzt wird und kein Code übernommen werden muss; Netzwerk- und Datenvertrag bleiben manifestiert. |
@@ -86,7 +86,7 @@ Wartungsverpflichtung und darf nicht bloß einen Clone mit eigenem Logo ersetzen
 Das Projekt ist Apache-2.0-lizenziert und deckt als lokaler DLP-HTTP(S)-Proxy eine
 andere Schicht ab als unser Dokument-Anonymizer. Sinnvoll ist ein **optionaler,
 commit-gepinnter Companion-Kandidat**, nicht die Aufnahme in den Anonymizer-Kern
-und derzeit kein neues ellmos-Repo.
+und derzeit kein neues open201miles-Repo.
 
 Startstatus ist `quarantined`: Quellstruktur und Sicherheitskonzept wurden geprüft,
 aber die Go-Tests konnten am 2026-08-15 auf diesem Host mangels Go-Laufzeit nicht
@@ -99,6 +99,6 @@ standardmäßige MITM-CA, ein Threat-Model-Abgleich, Windows-Deinstallation und 
 Datenfluss-Test mit dem Anonymizer-Vertrag Pflicht.
 
 Fork erst dann, wenn eine notwendige Sicherheits-/Integrationsänderung upstream
-nicht zeitnah aufgenommen wird oder ein dauerhaftes ellmos-spezifisches Delta
+nicht zeitnah aufgenommen wird oder ein dauerhaftes open201miles-/mile201-spezifisches Delta
 entsteht. Scheitern Nutzen oder Qualitätsgate, wird der Kandidat ohne Ersatzpflicht
 entfernt.
