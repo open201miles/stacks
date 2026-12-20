@@ -3,12 +3,67 @@
 Thumbs.db
 .vscode/
 .idea/
+*.swp
+*.swo
 
-# Python
+# Multi-host sync & conflict copies (OneDrive / iCloud / Syncthing)
+*conflicted copy*
+*-ASUS*
+*-WORKSTATION*
+*-Mac Studio*
+*-MacBook*
+
+# Lock system guardrails (Fail-Closed Governance)
+LOCK
+LOCK.*
+LOCK*.txt
+LOCK.permissions.json
+LOCK.user.*
+LOCK.until.*
+LOCK.condition.*
+
+# Python caches & build artifacts
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Environments & virtualenvs
+.env
+.env.*
 .venv/
 venv/
+ENV/
+env/
+
+# Testing & linting artifacts
+.pytest_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+
+# Package manager lockfile policy
+uv.lock
 
 # Node
 node_modules/
@@ -20,6 +75,8 @@ _partners/
 *BRIEFING*
 CORE.txt
 removed_sections/
-.env
-.env.*
 *.local.md
+
+# Internal marketing log
+MARKETING-LOG.txt
+.pytest_temp/
