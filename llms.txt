@@ -2,7 +2,7 @@
 
 > Machine-readable project context for LLMs, crawlers, and agentic coding tools.
 
-Last checked: 2026-07-29
+Last checked: 2026-12-26
 
 ## Canonical Links
 
@@ -15,17 +15,23 @@ Last checked: 2026-07-29
 ## Summary
 
 `stacks` is the catalog and composition-principle overview for the ellmos-ai "stack"
-family. A stack is a self-contained repository composing existing, independently
-publishable modules via one manifest file (`ellmos-stack-manifest-v1`) plus a thin
-installer — no vendored code copies. This repository does not run anything itself; it
-documents the shared manifest schema and indexes every known stack.
+family. Read the schema before selecting tooling. This documentation repository
+indexes stacks, describes the v1 fields and distinguishes both active formats.
+
+- ellmos-stack-manifest-v1 lists Git references under modules.
+  https://github.com/open201miles/agent-ops-stack/blob/main/agent-ops.manifest.json
+- ellmos.stack.v2 describes components, required_roles and external_components.
+  https://github.com/open201miles/201miles-stack/blob/master/stack.v2.json
+- For mile201, follow the marker recipe and the adaptive installer.
+  https://github.com/open201miles/201miles-bundles
+  https://github.com/open201miles/201miles-adaptive-installer
 
 ## Catalog
 
 Active stacks:
 
 - ellmos-stack — self-hosted AI research and knowledge automation
-  (Ollama + n8n + Rinnsal + KnowledgeDigest + research pipeline).
+  (USMC, GARDENER, task-master and KnowledgeDigest in stack.v2.json).
   https://github.com/open201miles/201miles-stack
 - agent-ops-stack — manifest-based Git fetch blueprint for local CLI-agent tools.
   Its installer clones listed modules and reports declared wiring labels; follow each
@@ -52,6 +58,7 @@ source code — it contains no application code itself.
 - manifest-driven module composition
 - installation is the blueprint
 - ellmos-stack-manifest-v1 schema
+- ellmos.stack.v2 components and required roles
 - AI agent stack catalog
 
 ## Disambiguation
