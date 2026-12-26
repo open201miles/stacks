@@ -1,13 +1,15 @@
 # The `ellmos-stack-manifest-v1` schema
 
-Every stack in this catalog is described by one manifest file. The manifest **is** the
-blueprint — installing a stack means reading the manifest and acting on it (cloning
-modules, wiring their `provides`/`consumes` capabilities together), not maintaining a
-separate, hand-written install document that can drift from what actually happens.
+Read the top-level `schema` value first. This field reference covers
+[`agent-ops.manifest.json`](https://github.com/open201miles/agent-ops-stack/blob/main/agent-ops.manifest.json).
+Its `ellmos-stack-manifest-v1` records Git sources under `modules`. The current
+agent-ops fetch script clones the listed repositories and prints the declared
+labels. Each module has its own setup instructions.
 
-This keeps every stack self-describing and lets a generic installer (or an AI agent)
-set up *any* stack from the same manifest shape, without needing stack-specific
-installer code.
+[`stack.v2.json`](https://github.com/open201miles/201miles-stack/blob/master/stack.v2.json)
+uses `ellmos.stack.v2`. It lists `components`, `required_roles` and
+`external_components`. Follow that project's README and release gate for the
+deployment steps. A v1 reader must stop if it does not recognize the schema.
 
 ## Shape
 
@@ -20,10 +22,10 @@ installer code.
     {
       "name": "module-name",
       "source": { "type": "github", "repo": "org/repo", "ref": "main" },
-      "kind": "core | infra | mcp | skills | installer | comm | deploy",
+      "kind": "coordination",
       "enabled": true,
       "boundaries": {
-        "net": "none | local | listed",
+        "net": "none",
         "paths": ["./"],
         "tools": []
       },
@@ -45,8 +47,8 @@ installer code.
 | `description` | One sentence, human-readable. |
 | `modules[].name` | Short module identifier, used in `wiring` references. |
 | `modules[].source` | Where to fetch the module from. Currently `type: "github"` (repo + ref); other source types (`local`, `ollama`, package registries) are used by private/derived manifests but not required here. For a third-party module, an installation lock must resolve `ref` to an immutable commit SHA; a moving branch alone is not an admissible installed state. |
-| `modules[].kind` | Rough category, used for grouping/filtering, not for behavior. Public stack manifests currently use one of `core`, `infra`, `mcp`, `skills`, `installer`, `comm`, or `deploy`. |
-| `modules[].enabled` | Optional, defaults to `true`. `false` marks a module that is planned/documented but not yet installed by the installer. |
+| `modules[].kind` | Category for grouping. The agent-ops manifest uses `coordination`, `sync`, `decision`, `skills`, `mcp` and `routing`. Other examples include `core`, `infra`, `installer`, `comm` and `deploy`. |
+| `modules[].enabled` | Optional description of intent. The current agent-ops fetch script enumerates all listed modules and ignores this field. Omit a source from its input if it must remain unfetched. |
 | `modules[].boundaries` | Declares what the module is allowed to touch: network reach (`net`), filesystem paths it needs, and any tool-name prefixes it exposes (e.g. an MCP server's tool namespace). Documentation, not sandboxing — the installer does not enforce it. |
 | `modules[].wiring.provides` | Capability names this module offers to the rest of the stack. |
 | `modules[].wiring.consumes` | Capability names this module expects another module in the same stack to provide. |
@@ -56,8 +58,8 @@ installer code.
 Capabilities are named abstractly (`"memory"`, `"ticket-routing"`, `"control-plane"`, …)
 rather than pointing at a specific module by name. That lets a stack swap one module for
 another that offers the same capability (e.g. two different memory backends) without
-touching every module that consumes it — the installer/wiring layer resolves
-`consumes` against whichever enabled module `provides` it.
+touching every module that consumes it. Check the actual configuration and exercise
+the connection after setup. Matching labels alone only show the intended relationship.
 
 ## Using this schema for your own stack
 
@@ -78,4 +80,4 @@ Schema v1 can describe where a module comes from, but it cannot yet carry the
 complete admission and removal evidence required for third-party code. Do not
 interpret a v1 manifest entry as a trust decision. Until the backward-compatible
 extension in [`KONZEPT.md`](../KONZEPT.md) is implemented, third-party entries stay
-disabled or quarantined and must have a separate, explicit adoption record.
+outside the fetcher's input or in quarantine and must have a separate, explicit adoption record.
