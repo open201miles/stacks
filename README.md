@@ -19,12 +19,9 @@ The catalog and composition-principle overview for every **stack** in the
 
 Machine-readable context for LLMs and agentic coding tools: [`llms.txt`](llms.txt).
 
-A "stack" here is a self-contained, publishable bundle: a **manifest** that lists which
-existing modules it composes and how they are wired together, plus (usually) a small
-installer. A stack does **not** duplicate the code of the modules it lists — it clones
-and connects them. This repository is the single place that documents the shared
-manifest schema and indexes every stack, so each stack's own README can stay focused
-on its own domain instead of re-explaining the composition principle.
+A stack describes a group of modules and their intended roles. Each repository
+documents how to use that description. Check the manifest's `schema` field before
+selecting a tool. This catalog covers two active formats.
 
 ## Search and disambiguation
 
@@ -38,11 +35,11 @@ repositories it links, especially [`open201miles/agent-ops-stack`](https://githu
 
 ```mermaid
 graph TD
-    Catalog["open201miles/stacks (Catalog & Schema)"] --> ManifestSpec["Manifest Schema (ellmos-stack-manifest-v1)"]
+    Catalog["open201miles/stacks (Catalog & Schema)"] --> ManifestSpec["Manifest guide (v1 and v2)"]
     Catalog --> Stack1["ellmos-stack (Research & Knowledge Automation)"]
     Catalog --> Stack2["agent-ops-stack (manifest-based Git fetch blueprint)"]
     
-    Stack1 --> M1["Ollama / Rinnsal / KnowledgeDigest / n8n"]
+    Stack1 --> M1["USMC / GARDENER / task-master / KnowledgeDigest"]
     Stack2 --> M2["Manifest-listed modules"]
 ```
 
@@ -52,14 +49,14 @@ graph TD
 |----------------|------------|
 | A list of every stack and what it's for | [Catalog](#catalog) below |
 | To understand what a "stack" is and why manifests, not code copies | [What is a stack](#what-is-a-stack) below |
-| The shared manifest field reference | [`docs/manifest-schema.md`](docs/manifest-schema.md) |
+| The v1 fields and how to identify v2 | [`docs/manifest-schema.md`](docs/manifest-schema.md) |
 | A worked example of a manifest + installer | [`open201miles/agent-ops-stack`](https://github.com/open201miles/agent-ops-stack) |
 
 ## Catalog
 
 | Stack | Focus | Status | Repository |
 |-------|-------|--------|-------------|
-| **ellmos-stack** | Self-hosted AI research & knowledge automation (Ollama + n8n + Rinnsal + KnowledgeDigest + research pipeline) | Active | [open201miles/201miles-stack](https://github.com/open201miles/201miles-stack) |
+| **ellmos-stack** | Self-hosted AI research & knowledge automation (curated and organic memory, tasks and knowledge search) | Active | [open201miles/201miles-stack](https://github.com/open201miles/201miles-stack) |
 | **agent-ops-stack** | Manifest-based Git fetch blueprint for local CLI-agent tools; installer clones listed modules and reports declared wiring labels; setup follows each module's instructions | Active | [open201miles/agent-ops-stack](https://github.com/open201miles/agent-ops-stack) |
 | ellmos-research-stack | Academic research & literature: PubMed/arXiv pipelines, bibliography tools, citation networks | Planned | — |
 | ellmos-dev-stack | Software development & DevOps: code analysis, CI/CD integration, repo monitoring | Planned | — |
@@ -73,34 +70,22 @@ second, independent family with its own manifest, separate from the original `el
 
 ## What is a stack
 
-The organizing idea, borrowed from the `ellmos-sovereign` composition principle:
-**the installation is the blueprint.** Instead of writing prose documentation that
-describes how components *should* be wired and hoping the real install matches it, a
-stack ships one manifest file that an installer reads and acts on directly. The
-manifest is both the specification and the executable plan.
+Check the schema and follow the setup instructions for that repository.
 
-Concretely, a stack repository is expected to contain:
+| Manifest | What it describes | Next step |
+|---|---|---|
+| [agent-ops.manifest.json](https://github.com/open201miles/agent-ops-stack/blob/main/agent-ops.manifest.json) · `ellmos-stack-manifest-v1` | Git sources under `modules`, plus declared `provides` and `consumes` labels | Review every listed source. The fetch script clones repositories and prints the labels. Configure each module separately. |
+| [stack.v2.json](https://github.com/open201miles/201miles-stack/blob/master/stack.v2.json) · `ellmos.stack.v2` | `components` and `required_roles`, with runtimes and services listed under `external_components` | Follow the stack README and its Linux Docker Compose release checks. Treat the role list as a description of the intended composition. |
 
-1. **One manifest** (JSON) listing every module it composes, each as a reference to a
-   real, independently publishable repository — never a vendored code copy. See
-   [`docs/manifest-schema.md`](docs/manifest-schema.md) for the exact schema
-   (`ellmos-stack-manifest-v1`) shared across all stacks in this catalog.
-2. **A thin installer** that reads the manifest and clones/wires the listed modules —
-   no stack-specific logic beyond "read manifest, act on it."
-3. **A README** that explains the stack's purpose, the role of each module, and how
-   the modules' declared `provides`/`consumes` capabilities connect to each other
-   (a small wiring diagram is usually the clearest way to show this).
-
-This keeps every stack's own repository small: it is composition and documentation,
-not a monorepo of copied source.
+To install **mile201**, use the [marker recipe](https://github.com/open201miles/201miles-bundles#run-the-marker-composition-from-public-sources)
+and the [adaptive installer](https://github.com/open201miles/201miles-adaptive-installer). The recipe binds specific source revisions and a GUI release.
+For the v1 fields and examples, see the [manifest guide](docs/manifest-schema.md).
 
 ## Adding a new stack to this catalog
 
-1. Publish the stack's own repository under `ellmos-ai` with a manifest that follows
-   `ellmos-stack-manifest-v1` (see [`docs/manifest-schema.md`](docs/manifest-schema.md)).
-2. Add one row to the [Catalog](#catalog) table above.
-3. If the [ellmos-ai `.github`](https://github.com/ellmos-ai/.github) organization
-   profile lists stacks, link the new stack there too.
+1. Publish the manifest, its schema version and instructions for checking the result in the stack repository.
+2. Add the stack and its status to the [catalog](#catalog), its German counterpart and [llms.txt](llms.txt).
+3. Identify the steps that fetch sources, install dependencies, configure modules and start services.
 
 ## License
 
